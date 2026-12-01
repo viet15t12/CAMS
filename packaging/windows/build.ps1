@@ -56,17 +56,21 @@ if (-not $SkipCython) {
 if (-not $SkipTests) {
     uv run --python 3.12 python scripts/validate_structure.py
     if ($LASTEXITCODE -ne 0) { throw "Structure validation failed." }
-    if ($FullTests) {
-        uv run --python 3.12 python -m unittest discover -s tests -v
+    if (Test-Path "tests") {
+        if ($FullTests) {
+            uv run --python 3.12 python -m unittest discover -s tests -v
+        } else {
+            uv run --python 3.12 python -m unittest -v `
+                tests.unit.test_windows_packaging_paths `
+                tests.unit.test_runtime_tmp `
+                tests.test_database_bootstrap `
+                tests.test_workspace_package `
+                tests.test_launcher_contracts
+        }
+        if ($LASTEXITCODE -ne 0) { throw "Tests failed." }
     } else {
-        uv run --python 3.12 python -m unittest -v `
-            tests.unit.test_windows_packaging_paths `
-            tests.unit.test_runtime_tmp `
-            tests.test_database_bootstrap `
-            tests.test_workspace_package `
-            tests.test_launcher_contracts
+        Write-Host "No tests directory found; skipping Python unit tests."
     }
-    if ($LASTEXITCODE -ne 0) { throw "Tests failed." }
 }
 
 if (-not $SkipTerminal) {

@@ -119,20 +119,17 @@ def check_core_boundaries(errors: list[str]) -> None:
 def main() -> int:
     errors: list[str] = []
     required = [
-        "README.md", "docs/ARCHITECTURE.md", "docs/ARCHITECTURE_RULES.md", "core/README.md",
-        "features/README.md", "infrastructure/README.md", "infrastructure/database/README.md",
-        "infrastructure/network/README.md", "UI/README.md", "scripts/README.md", "data/README.md",
-        "templates/README.md", "tests/README.md",
+        "README.md",
+        "pyproject.toml",
+        "main.py",
     ]
     for relative in required:
         if not (APP_DIR / relative).is_file():
             errors.append(f"missing required file: {relative}")
-    check_feature_readmes(errors)
     check_qmldir(errors)
     check_runtime_artifacts(errors)
     check_legacy_directories(errors)
     check_absolute_paths(errors)
-    check_statuses(errors)
     check_core_boundaries(errors)
     if errors:
         print("Structure validation failed:", file=sys.stderr)

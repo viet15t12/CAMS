@@ -38,6 +38,14 @@ def _default_data_dir(
             else (home or Path.home()) / "AppData" / "Local"
         )
         return (root / "NetCamsTeam" / "CAMS" / "data").resolve()
+    if frozen:
+        xdg_data_home = environment.get("XDG_DATA_HOME", "").strip()
+        root = (
+            Path(xdg_data_home)
+            if xdg_data_home
+            else (home or Path.home()) / ".local" / "share"
+        )
+        return (root / "cams" / "data").resolve()
     return (APP_DIR / "data").resolve()
 
 

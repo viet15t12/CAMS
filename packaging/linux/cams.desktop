@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=CAMS
+Comment=Centralized network device management and automation
+Exec=/usr/bin/cams %f
+Icon=cams
+Terminal=false
+Categories=Network;Utility;
+StartupNotify=true
+StartupWMClass=CAMS
+MimeType=application/x-cams-project;
