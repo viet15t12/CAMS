@@ -7,7 +7,13 @@
 
   <p><strong>Nền tảng desktop quản lý, cấu hình và giám sát thiết bị mạng tập trung.</strong></p>
 
-  <p><a href="https://github.com/viet15t12/CAMS.git">Kho mã nguồn chính thức</a></p>
+  <p>
+    <a href="https://github.com/viet15t12/CAMS/releases"><strong>Tải file cài đặt (.exe, .deb, .rpm)</strong></a>
+    ·
+    <a href="https://viet15t12.github.io/CAMS/">Tài liệu hướng dẫn</a>
+    ·
+    <a href="https://github.com/viet15t12/CAMS">Kho mã nguồn chính thức</a>
+  </p>
 
   <p>
     <img alt="Python" src="https://img.shields.io/badge/Python-%E2%89%A53.11-3776AB?logo=python&logoColor=white">
@@ -54,7 +60,7 @@ Dự án được phát triển trong khuôn khổ nghiên cứu:
 ## Cài đặt CAMS trên Windows 11
 
 Tải `CAMS-<version>-windows-x64-setup.exe` và `SHA256SUMS.txt` từ trang
-**Releases**, kiểm tra checksum rồi chạy file setup. Bộ cài theo user không cần
+[**Releases**](https://github.com/viet15t12/CAMS/releases), kiểm tra checksum rồi chạy file setup. Bộ cài theo user không cần
 quyền Administrator và người dùng cuối không phải cài Python hay `uv`.
 
 Ứng dụng nằm tại `%LOCALAPPDATA%\Programs\CAMS`; database, backup và thiết lập
@@ -80,7 +86,20 @@ Xem yêu cầu build và tùy chọn tại
 
 ## Cài đặt, cập nhật và gỡ CAMS trên Linux
 
-### Cài đặt lần đầu
+### Cài đặt nhanh từ file `.deb` / `.rpm` (khuyên dùng)
+
+Tải gói cài đặt mới nhất từ trang [**Releases**](https://github.com/viet15t12/CAMS/releases):
+
+- **Ubuntu / Debian (`.deb`):**
+  ```bash
+  sudo apt install ./cams-<version>-linux-amd64.deb
+  ```
+- **Fedora / RHEL (`.rpm`):**
+  ```bash
+  sudo dnf install ./cams-<version>-linux-x86_64.rpm
+  ```
+
+### Cài đặt từ mã nguồn (user-local)
 
 ```bash
 git clone https://github.com/viet15t12/CAMS.git

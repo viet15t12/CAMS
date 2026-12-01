@@ -8,6 +8,14 @@
   <p><strong>A desktop platform for centralized network device management, configuration, and monitoring.</strong></p>
 
   <p>
+    <a href="https://github.com/viet15t12/CAMS/releases"><strong>Download Installers (.exe, .deb, .rpm)</strong></a>
+    ·
+    <a href="https://viet15t12.github.io/CAMS/">Documentation</a>
+    ·
+    <a href="https://github.com/viet15t12/CAMS">Repository</a>
+  </p>
+
+  <p>
     <img alt="Python" src="https://img.shields.io/badge/Python-%E2%89%A53.11-3776AB?logo=python&logoColor=white">
     <img alt="PyQt6" src="https://img.shields.io/badge/UI-PyQt6%20%2B%20QML-41CD52?logo=qt&logoColor=white">
     <img alt="SQLite" src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white">
@@ -54,7 +62,7 @@ The project is developed as part of a research initiative:
 ### Windows 11: install the packaged application
 
 Download `CAMS-<version>-windows-x64-setup.exe` and `SHA256SUMS.txt` from the
-**Releases** page, verify the checksum, and run Setup. This is a per-user install
+[**Releases**](https://github.com/viet15t12/CAMS/releases) page, verify the checksum, and run Setup. This is a per-user install
 that does not require Administrator access, Python, or `uv`.
 
 Program files are installed under `%LOCALAPPDATA%\Programs\CAMS`, while mutable
@@ -80,10 +88,17 @@ Developers can build the complete executable and installer on Windows 11 with:
 See [`packaging/windows/README.md`](packaging/windows/README.md) for build
 requirements and options.
 
-### Linux: install as a desktop application
+### Linux: install from `.deb` / `.rpm` packages or source
+
+Download the latest Linux package from [**Releases**](https://github.com/viet15t12/CAMS/releases):
+
+- **Ubuntu / Debian (`.deb`):** `sudo apt install ./cams-<version>-linux-amd64.deb`
+- **Fedora / RHEL (`.rpm`):** `sudo dnf install ./cams-<version>-linux-x86_64.rpm`
+
+Or install from source (user-local):
 
 ```bash
-git clone https://github.com/ntdatphu/CAMS.git
+git clone https://github.com/viet15t12/CAMS.git
 cd CAMS
 ./install.sh
 ```
